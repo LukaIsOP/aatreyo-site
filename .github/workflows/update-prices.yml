@@ -1,0 +1,96 @@
+# Keeps the prices on aatreyo.com current. After each trading day this downloads the
+# official closes, adds any missing days to index.html and commits the change.
+name: Update prices
+
+on:
+  schedule:
+    - cron: "37 23 * * 1-5"   # weekday evenings, after the US close
+    - cron: "23 12 * * 2-6"   # next morning, in case the evening run missed
+  workflow_dispatch:          # lets it be run by hand from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add new closing prices
+        shell: python
+        run: |
+          import json, re, time, urllib.request
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          NY = ZoneInfo("America/New_York")
+          now = datetime.now(NY)
+          # Today's price only counts once the market has been closed for a while
+          final_day = now.date() if now.hour >= 17 else now.date() - timedelta(days=1)
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+              for attempt in range(3):
+                  try:
+                      return json.load(urllib.request.urlopen(req, timeout=30))
+                  except Exception as err:
+                      print("retry", url.split("?")[0], err)
+                      time.sleep(10)
+              return None
+
+          # Each source returns {"YYYY-MM-DD": close}, or {} if it is unavailable
+          def yahoo(ticker):
+              data = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=3mo&interval=1d")
+              if not data:
+                  return {}
+              chart = data["chart"]["result"][0]
+              days = [datetime.fromtimestamp(t, NY).date().isoformat() for t in chart["timestamp"]]
+              closes = chart["indicators"]["quote"][0]["close"]
+              return {d: round(c, 2) for d, c in zip(days, closes) if c}
+
+          def nasdaq(ticker):
+              start = now.date() - timedelta(days=90)
+              data = get(f"https://api.nasdaq.com/api/quote/{ticker}/historical?assetclass=stocks&fromdate={start}&todate={now.date()}&limit=100")
+              rows = (((data or {}).get("data") or {}).get("tradesTable") or {}).get("rows") or []
+              return {datetime.strptime(r["date"], "%m/%d/%Y").date().isoformat(): float(r["close"].strip("$").replace(",", "")) for r in rows}
+
+          page = open("index.html", encoding="utf-8", newline="").read()
+          for ticker in ("HOOD", "NCLH", "NBIS"):
+              # Find this ticker's price list and its last recorded day
+              line = re.search(rf'^  {ticker}: (\[\[.*\]\])(,?)(\r?)$', page, re.M)
+              history = json.loads(line.group(1))
+              last_day, last_price = history[-1]
+
+              main, backup = yahoo(ticker), nasdaq(ticker)
+              closes = main or backup
+              if not closes:
+                  raise SystemExit(f"No price source available for {ticker}")
+
+              added = ""
+              for day in sorted(d for d in closes if last_day < d <= final_day.isoformat()):
+                  price = closes[day]
+                  # A move over 25% must match the second source before it is used
+                  if abs(price / last_price - 1) > 0.25 and abs(backup.get(day, 0) / price - 1) > 0.01:
+                      raise SystemExit(f"{ticker} {day}: {price} looks wrong, not saving")
+                  added += f',["{day}",{price:.2f}]'
+                  last_price = price
+              page = page[:line.end(1) - 1] + added + page[line.end(1) - 1:]
+              print(ticker, "added:", added or "nothing new")
+          open("index.html", "w", encoding="utf-8", newline="").write(page)
+
+      - name: Commit and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update closing prices"
+          git push
+          # Pushes made by a workflow may not rebuild GitHub Pages, so ask for it
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
