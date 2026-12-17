@@ -1,347 +1,220 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <title>Aatreyo Bhattacharyya</title>
+<meta name="claude:search" content="Personal website of Aatreyo Bhattacharyya, a Berkeley student, with his stock pitches. Each pitch has a thesis, valuation, risks, slide deck and model, plus its return since the pitch. A minimalist white page with a centred name and two links, like a simple blog or portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
-/* Layout concept: an investing notebook. The overview is a profile (photo beside the writing),
-   pitches read as written entries rather than a performance table, and each pitch page keeps
-   its facts in a sticky sidebar next to the write-up. No price charts and no uppercase
-   eyebrow labels. Warm paper, serif headings, mono for figures, one ink-blue accent. */
+/* One narrow column of text on white. The front page is only a name, a line and two links.
+   Lists use dashed rules; links carry a blue underline, the only accent. */
 :root {
   color-scheme: light;
-  --paper: #f7f4ee;       /* page background, warm near-white */
-  --ink: #1c1b18;         /* primary text */
-  --muted: #5e594f;       /* secondary text */
-  --faint: #8a8478;       /* footnotes */
-  --rule: #ddd6c8;        /* hairlines between sections */
-  --rule-2: #e9e4d9;      /* hairlines between rows */
-  --accent: #1f3a5f;      /* the single accent */
-  --long: #2c6a4c;        /* positive return */
-  --short: #a33a2c;       /* negative return */
-  --target: var(--accent);
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --gutter: clamp(16px, 4vw, 48px);
+  --ink: #111; --muted: #5c5c5c; --faint: #707070;
+  --rule: #b9b9b9; --rule-2: #e4e4e4;
+  --accent: #2456d6; --target: var(--accent);
+  --long: #1d7040; --short: #b3362a;
+  --font: "Alegreya Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+  --mono: var(--font);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 body {
-  background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15.5px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  background: #fff; color: var(--ink); font: 18px/1.6 var(--font); overflow-x: clip;
+  padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(20px, env(safe-area-inset-left, 0px));
 }
-.wrap { max-width: 1140px; margin: 0 auto; }
-h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
-a { color: inherit; }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.muted { color: var(--muted); }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
+h1 { font-size: 34px; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+h2, h3 { font-size: 21px; font-weight: 700; line-height: 1.3; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .up { color: var(--long); } .dn { color: var(--short); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.muted { color: var(--muted); }
+.num, .ret, dd, table { font-variant-numeric: tabular-nums lining-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tlink, .textbtn, .linkbtn { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tlink:hover, .textbtn:hover, .linkbtn:hover, nav a:hover { color: var(--accent); }
 
-/* Shared 12-column grid; children place themselves with grid-column */
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); }
-.grid > * { min-width: 0; }
+/* Shared column */
+header, main, footer { width: 100%; max-width: 680px; margin-inline: auto; }
+main { flex: 1; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; }
+header a { display: inline-block; padding-block: 8px; }
+header nav { display: flex; gap: 22px; }
+nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.page { padding-top: clamp(40px, 9vh, 88px); }
 
-/* ---------- Header: name left, plain text links right ---------- */
-header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 24px 0 16px; border-bottom: 1px solid var(--rule); }
-.me { font-family: var(--serif); font-size: 19px; font-weight: 600; text-decoration: none; }
-nav.top-nav { display: flex; gap: 24px; }
-nav.top-nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
-nav.top-nav a:hover { color: var(--ink); }
-nav.top-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-@media (max-width: 480px) { .me { font-size: 17px; white-space: nowrap; } nav.top-nav { gap: 16px; } }
+/* Front page: centred in the window, header hidden */
+.front header { display: none; }
+.front main { display: grid; align-items: center; }
+#page-home { padding: 48px 0; text-align: center; }
+#page-home h1 { font-size: clamp(34px, 6vw, 44px); }
+#page-home p { margin-top: 10px; font-style: italic; text-wrap: balance; }
+#page-home nav { display: grid; justify-content: center; margin-top: 30px; font-size: 24px; }
+#page-home nav a { padding: 8px 20px; }
 
-/* ---------- Pages ---------- */
-.page[hidden] { display: none !important; }
-.page { padding-top: clamp(32px, 5vw, 64px); }
+/* Pitch list: group label on the left, dashed rows on the right */
+.group { display: grid; grid-template-columns: 104px minmax(0, 1fr); margin-top: 36px; }
+.group h2 { font-weight: 400; color: var(--muted); padding-top: 10px; }
+.group ul { list-style: none; padding: 0; }
+.group li { border-bottom: 1px dashed var(--rule); }
+.group li a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 0 12px; }
+.group b { font-weight: 500; font-size: 20px; }
+.group a:hover b { color: var(--accent); }
+.group small { display: block; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.ret { flex: none; font-size: 20px; white-space: nowrap; }
+.note { margin-top: 28px; color: var(--faint); font-size: 15px; line-height: 1.5; }
+.intro { margin-top: 14px; color: var(--muted); }
 
-/* ---------- Overview: photo on the left, everything you read on the right ---------- */
-.profile { align-items: start; }
-.portrait { grid-column: 1 / 5; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; position: sticky; top: 24px; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.profile-text { grid-column: 6 / 12; }
-.profile-text .school { font-size: 14px; color: var(--muted); }
-.profile-text h1 { margin-top: 10px; font-size: clamp(38px, 5vw, 60px); letter-spacing: -0.02em; line-height: 1.04; }
-.profile-text .dek { margin-top: 18px; font-family: var(--serif); font-size: clamp(19px, 1.9vw, 22px); line-height: 1.45; font-style: normal; max-width: 44ch; }
-.prose { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--rule); max-width: 62ch; }
-.prose p { color: var(--muted); font-size: 16px; line-height: 1.75; }
-.prose p + p { margin-top: 16px; }
-.prose .lead { color: var(--ink); }
-.links-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; font-size: 14.5px; }
-/* Outside the pitches and Resources: label on the left, plain text on the right */
-.notes { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--rule); }
-.notes h2 { font-size: 22px; }
-.notes-intro { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
-.notes ul { list-style: none; padding: 0; margin: 14px 0 0; }
-.notes li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--rule-2); font-size: 14.5px; line-height: 1.6; }
-.notes li:first-child { border-top: 0; }
-.notes li > span:last-child { color: var(--muted); }
-.notes .src { font-weight: 500; color: var(--ink); }
-@media (max-width: 560px) { .notes li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-.extra p { margin-top: 4px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+/* About */
+#page-about > p { margin-top: 18px; }
+#page-about h2 { margin-top: 36px; padding-top: 32px; border-top: 1px dashed var(--rule); }
+#page-about ul { margin-top: 14px; padding-left: 20px; }
+#page-about li + li { margin-top: 8px; }
+#page-about b { font-weight: 700; }
 
-/* Text links with an underline that thickens on hover */
-.tlink { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; font-weight: 500; }
-.tlink:hover { text-decoration-thickness: 2px; }
-
-/* ---------- Pitch lists: written entries, not a table ---------- */
-.list { margin-top: clamp(56px, 8vw, 96px); }
-.list + .list { margin-top: clamp(40px, 6vw, 64px); }
-.list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
-.list-head h2 { font-size: clamp(24px, 2.6vw, 30px); }
-.list-head p { font-size: 13.5px; color: var(--muted); }
-.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: clamp(16px, 3vw, 40px); padding: 26px 0; border-bottom: 1px solid var(--rule-2); text-decoration: none; align-items: start; }
-.entry:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.e-mark { display: flex; align-items: center; gap: 12px; }
-.e-mark .logo { width: 40px; height: 40px; }
-.e-mark .tick { font-family: var(--mono); font-size: 15px; font-weight: 500; letter-spacing: .02em; }
-.e-main h3 { font-size: 23px; }
-.e-main .dir { font-family: var(--font); font-size: 14px; font-weight: 500; margin-left: 10px; letter-spacing: 0; }
-.e-main .thesis { margin-top: 8px; color: var(--muted); max-width: 64ch; }
-.e-main .facts { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
-.e-main .facts b { font-weight: 500; color: var(--ink); }
-.e-ret { text-align: right; font-family: var(--mono); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.1; }
-.e-ret small { display: block; margin-top: 6px; font-family: var(--font); font-size: 12px; color: var(--faint); }
-.logo { flex-shrink: 0; border-radius: 3px; overflow: hidden; }
-.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.dir-long { color: var(--long); } .dir-short { color: var(--short); }
-.asof { font-size: 12.5px; color: var(--faint); margin-top: 14px; max-width: 76ch; }
-@media (max-width: 760px) {
-  .entry { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; }
-  .e-mark { grid-column: 1 / -1; }
-  .e-ret { grid-column: 2; grid-row: 2; }
-}
-
-/* ---------- Pitches page header ---------- */
-.page-head h1 { font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -0.02em; }
-.page-head p { margin-top: 12px; color: var(--muted); max-width: 60ch; }
-#page-pitches .list:first-of-type { margin-top: clamp(32px, 5vw, 52px); }
-
-/* ---------- Pitch detail: sticky fact sidebar beside the write-up ---------- */
-.crumb { font-size: 13.5px; color: var(--muted); text-decoration: none; }
-.crumb:hover { color: var(--ink); }
-.d-wrap { margin-top: 26px; align-items: start; }
-.d-side { grid-column: 1 / 4; position: sticky; top: 24px; }
-.d-main { grid-column: 4 / 13; padding-left: clamp(0px, 2vw, 24px); border-left: 1px solid var(--rule); }
-.side-id { display: flex; align-items: center; gap: 12px; }
-.side-id .logo { width: 44px; height: 44px; }
-.side-id .tick { font-family: var(--mono); font-size: 18px; font-weight: 500; }
-.side-id small { display: block; font-size: 12.5px; color: var(--muted); }
-.facts-list { margin-top: 20px; }
-.facts-list > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--rule-2); font-size: 14px; }
+/* Pitch page */
+#d-head p { margin-top: 12px; color: var(--muted); }
+.facts-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin-top: 26px; }
+.facts-list > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--rule); }
 .facts-list dt { color: var(--muted); }
-.facts-list dd { font-family: var(--mono); text-align: right; }
-.facts-list dd small { display: block; font-family: var(--font); font-size: 11.5px; color: var(--faint); }
-.side-links { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; }
-.d-head h1 { font-size: clamp(34px, 4.6vw, 54px); letter-spacing: -0.02em; line-height: 1.04; }
-.d-head .dek { margin-top: 14px; font-family: var(--serif); font-size: clamp(18px, 1.8vw, 20px); line-height: 1.45; color: var(--muted); max-width: 54ch; }
-@media (max-width: 900px) {
-  .d-side, .d-main { grid-column: 1 / -1; }
-  .d-side { position: static; }
-  .d-main { display: contents; }
-  .d-head, .tabs, .detail { grid-column: 1 / -1; }
-  .d-head { order: -1; margin-bottom: 26px; }
-}
-
-/* Tabs: plain words, the active one in ink with an accent underline */
-.tabs { display: flex; gap: 26px; margin-top: 30px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
-.tabs button { font: inherit; font-size: 14.5px; font-weight: 500; padding: 0 0 11px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.facts-list dd { text-align: right; }
+.facts-list small { display: block; color: var(--faint); font-size: 14px; line-height: 1.3; }
+.tabs { display: flex; gap: 24px; margin-top: 36px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; padding: 8px 0 10px; color: var(--muted); }
 .tabs button:hover { color: var(--ink); }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-@media (max-width: 560px) { .wide-only { display: none; } .tabs { gap: 22px; } }
-
-/* Tab content: headed blocks stacked in the reading column */
-.detail { padding-top: 6px; }
-.row { padding: 26px 0; border-bottom: 1px solid var(--rule-2); }
-.row:last-child { border-bottom: 0; }
-.row > h3 { font-size: 20px; margin-bottom: 12px; }
-.row > .body { max-width: 68ch; }
-.row > .body.wide { max-width: none; }
-.detail p, .detail li { color: var(--muted); font-size: 15.5px; line-height: 1.7; }
-.detail ol, .detail ul { padding-left: 20px; margin: 0; }
+.tabs button[aria-selected="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.row { padding: 22px 0; }
+.row > h3 { margin-bottom: 10px; }
+.detail ol { padding-left: 22px; }
 .detail li + li { margin-top: 10px; }
-.detail li::marker { font-family: var(--mono); color: var(--faint); font-size: 13px; }
-/* Stacked term and explanation pairs (pillars, risks) */
-.pairs > div + div { margin-top: 20px; }
-.pairs dt { font-weight: 600; color: var(--ink); }
-.pairs dd { color: var(--muted); margin-top: 4px; line-height: 1.7; }
-/* The exit note is the one place with a left rule, since it is the outcome of the pitch */
-.closed-note .body { border-left: 2px solid var(--accent); padding-left: 18px; }
-.closed-note p { color: var(--ink) !important; font-size: 16.5px !important; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); }
-.two h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
-table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
-table.t th, table.t td { padding: 9px 0; border-bottom: 1px solid var(--rule-2); text-align: right; vertical-align: baseline; }
+.pairs > div + div { margin-top: 16px; }
+.pairs dt { font-weight: 700; }
+.two { display: grid; gap: 28px; }
+.two h4 { font-size: 18px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 17px; }
+table.t th, table.t td { padding: 8px 0; border-bottom: 1px dashed var(--rule); text-align: right; vertical-align: baseline; }
 table.t th + th, table.t td + td { padding-left: 16px; }
-table.t th:first-child, table.t td:first-child { text-align: left; }
-table.t th { font-size: 12.5px; font-weight: 500; color: var(--faint); }
-table.t td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-table.t td:first-child { font-family: var(--font); color: var(--muted); }
-table.t tr.total td { border-top: 1px solid var(--ink); border-bottom: 0; color: var(--ink); font-weight: 600; }
-table.t.events td:last-child { text-align: left; font-family: var(--font); color: var(--ink); }
+table.t th:first-child, table.t td:first-child, table.t.events td { text-align: left; }
+table.t th { font-weight: 400; color: var(--faint); }
+table.t tr.total td { font-weight: 700; border-bottom: 0; }
 .scroll-x { overflow-x: auto; }
-@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
-/* Valuation range chart from the deck (football field) */
-.ff-label { fill: var(--muted); font-size: 11.5px; font-family: var(--font); }
-.ff-val { fill: var(--faint); font-size: 10.5px; font-family: var(--mono); }
-.ff-ref { stroke: var(--ink); } .ff-ref-t { fill: var(--ink); font-size: 11px; font-family: var(--mono); }
-.ff-cur { stroke: var(--faint); } .ff-cur-t { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
-.ff-pt { stroke: var(--target); } .ff-pt-t { fill: var(--target); font-size: 11px; font-family: var(--mono); font-weight: 500; }
-.ff-bar-long { fill: #d5e3d9; stroke: var(--long); } .ff-bar-short { fill: #ecd5cf; stroke: var(--short); }
+/* Valuation ranges */
+.ff-label { fill: var(--ink); font-size: 14px; font-family: var(--font); }
+.ff-val { fill: var(--muted); font-size: 13px; font-family: var(--font); }
+.ff-ref { stroke: var(--ink); } .ff-cur { stroke: var(--faint); } .ff-pt { stroke: var(--accent); }
+.ff-ref-t, .ff-cur-t, .ff-pt-t { fill: var(--ink); font-size: 13px; font-family: var(--font); }
+.ff-cur-t { fill: var(--muted); } .ff-pt-t { fill: var(--accent); }
+.ff-bar-long, .ff-bar-short { fill: #d9d9d9; }
 
-/* Deck viewer */
-.deck-stage { position: relative; background: #e9e4d9; overflow: hidden; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); }
-.deck-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.deck-stage:fullscreen { background: #000; aspect-ratio: auto; border: 0; }
-.deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; font-size: 14px; }
-.deck-bar .ctl { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-.thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 8px; margin-top: 18px; }
-.thumbs button { flex: 0 0 auto; width: 104px; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--rule); background: #e9e4d9; cursor: pointer; opacity: .65; }
-.thumbs button[aria-current="true"] { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.thumbs button:hover { opacity: 1; }
-.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* Each thumbnail is one frame of a single strip image per deck */
+/* Deck and model run wider than the text when the window has room */
+.breakout { --w: min(1000px, 100vw - 56px); width: max(100%, var(--w)); margin-left: calc((100% - max(100%, var(--w))) / 2); padding-top: 22px; }
+.deck-stage { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--rule-2); }
+.deck-stage img { width: 100%; height: 100%; object-fit: contain; }
+.deck-stage:fullscreen { background: #000; border: 0; }
+.deck-bar { display: flex; justify-content: space-between; gap: 8px 20px; margin-top: 10px; flex-wrap: wrap; }
+.ctl { display: flex; gap: 20px; align-items: center; }
+.ctl button { padding-block: 8px; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin-top: 12px; }
+.thumbs button { flex: none; width: 104px; aspect-ratio: 16 / 9; opacity: .5; border: 1px solid var(--rule-2); }
+.thumbs button:hover, .thumbs button[aria-current="true"] { opacity: 1; }
+.thumbs button[aria-current="true"] { outline: 2px solid var(--accent); }
 .thumbs .tb { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
-/* Buttons styled as text, so the deck controls match the rest of the page */
-.textbtn { font: inherit; font-weight: 500; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.textbtn:hover { text-decoration-thickness: 2px; }
+.sheet-tabs { display: flex; gap: 4px 20px; flex-wrap: wrap; margin-bottom: 12px; }
+.sheet-tabs button { padding: 6px 0; color: var(--muted); }
+.sheet-tabs button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sheet { overflow: auto; max-height: 600px; border-block: 1px dashed var(--rule); }
+.sheet table { border-collapse: collapse; font-size: 14px; }
+.sheet td { padding: 4px 12px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; text-align: right; }
+.sheet td:first-child { position: sticky; left: 0; background: #fff; text-align: left; padding-left: 0; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.sheet td.b { font-weight: 700; }
 
-/* Model viewer */
-.sheet-tabs { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
-.sheet-tabs button { font: inherit; font-size: 13.5px; padding: 0 0 4px; border: 0; border-bottom: 1.5px solid transparent; background: none; color: var(--muted); cursor: pointer; }
-.sheet-tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.sheet { overflow: auto; max-height: 600px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); background: #fbfaf6; }
-.sheet table { border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.sheet td { padding: 5px 12px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; text-align: right; color: var(--ink); }
-.sheet td:first-child { position: sticky; left: 0; background: #fbfaf6; text-align: left; font-family: var(--font); font-size: 12px; color: var(--muted); border-right: 1px solid var(--rule-2); max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
-.sheet td.b { font-weight: 600; color: var(--ink); }
-.sheet tr:hover td { background: #f1ede4; }
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding: 64px 0 28px; color: var(--muted); font-size: 15px; }
+.front footer { padding-top: 24px; }
 
-/* ---------- Footer ---------- */
-footer.end { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 20px 0 44px; margin-top: clamp(56px, 8vw, 96px); font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); }
-footer.end .links { display: flex; gap: 20px; flex-wrap: wrap; align-items: baseline; }
-footer.end a, .linkbtn { color: var(--ink); text-decoration: none; font: inherit; font-weight: 500; background: none; border: 0; padding: 0; cursor: pointer; }
-footer.end a:hover, .linkbtn:hover { color: var(--accent); }
-
-/* ---------- Narrow screens: the profile stacks ---------- */
-@media (max-width: 860px) {
-  .portrait, .profile-text { grid-column: 1 / -1; }
-  .portrait { position: static; max-width: 300px; }
-  .profile-text { margin-top: 28px; }
+@media (max-width: 560px) {
+  .group { grid-template-columns: minmax(0, 1fr); }
+  .group h2 { padding-top: 0; }
+  .facts-list { grid-template-columns: minmax(0, 1fr); }
+  .wide-only { display: none; }
+  .tabs { gap: 14px; justify-content: space-between; font-size: 16px; }
+  .sheet td:first-child { max-width: 150px; }
 }
-</style>
+</style></head>
+<body class="front">
+<header>
+  <a href="#home"><b>Aatreyo Bhattacharyya</b></a>
+  <nav aria-label="Pages"><a href="#pitches" data-nav="pitches">Pitches</a><a href="#about" data-nav="about">About</a></nav>
+</header>
 
-<div class="wrap">
-  <header class="top">
-    <a class="me" href="#home">Aatreyo Bhattacharyya</a>
-    <nav class="top-nav" aria-label="Pages">
-      <a href="#home" data-nav="home">Overview</a>
-      <a href="#pitches" data-nav="pitches">Pitches</a>
-    </nav>
-  </header>
+<main>
+  <!-- Front page -->
+  <div class="page" id="page-home">
+    <h1>Aatreyo Bhattacharyya</h1>
+    <p>Stock pitches that I've made in my short time at Berkeley so far</p>
+    <nav aria-label="Main"><a href="#pitches">Pitches</a><a href="#about">About</a></nav>
+  </div>
 
-  <main>
-    <!-- ================= OVERVIEW ================= -->
-    <div class="page" id="page-home">
-      <section class="grid profile" aria-label="About">
-        <figure class="portrait">
-          <img src="portrait-frame.webp" alt="Aatreyo Bhattacharyya" width="880" height="1100">
-        </figure>
-        <div class="profile-text">
-          <p class="school">UC Berkeley, Applied Mathematics and Business Administration</p>
-          <h1>Aatreyo Bhattacharyya</h1>
-          <p class="dek">Stock pitches that I've made in my short time at Berkeley so far. I'd love to hear any feedback and learn more as I continue my investing journey!</p>
-          <div class="prose">
-            <p class="lead">Hi, my name is Aatreyo and I'm a student at Berkeley. I built this website to be an evolving record of my ideas, the reasoning behind them, and the mistakes I learn from along the way.</p>
-            <p>Probability was the first subject that changed how I think about markets. A fair coin can land heads five times in a row, and a good bet can lose while a bad one wins. A single outcome says very little about whether the thinking behind it was sound. What matters is whether the odds were on your side when you made the call, and whether you were honest about what you didn't know.</p>
+  <!-- Pitch list -->
+  <div class="page" id="page-pitches" hidden>
+    <h1>Pitches</h1>
+    <p class="intro">Some of my finished pitches. Each one includes the thesis, valuation, some risks, and a full deck and model. Please reach out as I would love to hear your thoughts!</p>
+    <section class="group"><h2>Current</h2><ul id="all-table"></ul></section>
+    <section class="group"><h2>Past</h2><ul id="all-closed"></ul></section>
+    <p class="note" id="asof-all"></p>
+  </div>
+
+  <!-- About -->
+  <div class="page" id="page-about" hidden>
+    <h1>About</h1>
+    <p class="muted">UC Berkeley, Applied Mathematics and Data Science</p>
+    <p>Hi, my name is Aatreyo and I'm a student at Berkeley. I built this website to be an evolving record of my ideas, the reasoning behind them, and the mistakes I learn from along the way.</p>
+            <p>Probability was the first subject that changed how I think about markets. A fair coin can land heads five times in a row. A good bet can lose and a bad one can win, so one result doesn't tell you much about the thinking behind it. I care more about whether the odds were in my favor when I made the call, and whether I was honest about what I didn't know.</p>
             <p>Here I'll share the companies I've pitched, what's capturing my curiosity, and how each idea plays out, good or bad. I hope it becomes an honest record of how I grow as an investor.</p>
-          </div>
-          <section class="notes" aria-label="Outside the pitches">
-            <h2>Outside the pitches</h2>
-            <ul>
-              <li><span class="src">Mention markets</span><span>I trade earnings-call mention markets on Kalshi and I'm up about $7K. My best trade was No on Celsius saying "World Cup" on its call.</span></li>
-              <li><span class="src">Other markets</span><span>Politics, SpaceX launches, and the World Cup, where I built my own model.</span></li>
-              <li><span class="src">Sports</span><span>I play pickup basketball. Kings and Arsenal fan.</span></li>
-              <li><span class="src">Poker</span><span>I play when I can.</span></li>
-              <li><span class="src">Music</span><span>House music while I work, mostly Alesso and BUNT.</span></li>
-            </ul>
-          </section>
+    <p>I'd love to hear any feedback and learn more as I continue my investing journey!</p>
+    <h2>Outside the pitches</h2>
+    <ul><li><b>Mention markets:</b> I trade earnings-call mention markets on Kalshi and I'm up about $7K. My best trade was No on Celsius saying "World Cup" on its call.</li>
+              <li><b>Other markets:</b> Politics, SpaceX launches, and the World Cup, where I built my own model.</li>
+              <li><b>Sports:</b> I play pickup basketball. Kings and Arsenal fan.</li>
+              <li><b>Poker:</b> I play when I can.</li>
+              <li><b>Music:</b> House music while I work, mostly Alesso and BUNT.</li></ul>
+    <h2>Resources</h2>
+    <p class="intro">Some resources that I find interesting and have learned a lot from. I use them to go deeper into the industries I'm most interested in, mainly semiconductors and cybersecurity.</p>
+    <ul><li><a class="tlink" href="https://semianalysis.com" target="_blank" rel="noopener">SemiAnalysis</a>: How I keep up with chip supply and data-center buildouts.</li>
+              <li><a class="tlink" href="https://stratechery.com" target="_blank" rel="noopener">Stratechery</a>: Helps me think through tech business models and strategy.</li>
+              <li><a class="tlink" href="https://www.dwarkesh.com" target="_blank" rel="noopener">Dwarkesh Podcast</a>: Interviews that give me context on where AI is heading.</li>
+              <li><a class="tlink" href="https://krebsonsecurity.com" target="_blank" rel="noopener">Krebs on Security</a>: How I follow cybercrime and major breaches.</li>
+              <li><a class="tlink" href="https://risky.biz" target="_blank" rel="noopener">Risky Business</a>: My weekly catch-up on cybersecurity news.</li>
+              <li><a class="tlink" href="https://darknetdiaries.com" target="_blank" rel="noopener">Darknet Diaries</a>: Real hack stories that show how attacks actually happen.</li></ul>
+  </div>
 
-          <section class="notes" aria-label="Resources">
-            <h2>Resources</h2>
-            <p class="notes-intro">Some resources that I find interesting and have learned a lot from. I use them to go deeper into the industries I'm most interested in, mainly semiconductors and cybersecurity.</p>
-            <ul>
-              <li><a class="tlink" href="https://semianalysis.com" target="_blank" rel="noopener">SemiAnalysis</a><span>How I keep up with chip supply and data-center buildouts.</span></li>
-              <li><a class="tlink" href="https://stratechery.com" target="_blank" rel="noopener">Stratechery</a><span>Helps me think through tech business models and strategy.</span></li>
-              <li><a class="tlink" href="https://www.dwarkesh.com" target="_blank" rel="noopener">Dwarkesh Podcast</a><span>Interviews that give me context on where AI is heading.</span></li>
-              <li><a class="tlink" href="https://krebsonsecurity.com" target="_blank" rel="noopener">Krebs on Security</a><span>How I follow cybercrime and major breaches.</span></li>
-              <li><a class="tlink" href="https://risky.biz" target="_blank" rel="noopener">Risky Business</a><span>My weekly catch-up on cybersecurity news.</span></li>
-              <li><a class="tlink" href="https://darknetdiaries.com" target="_blank" rel="noopener">Darknet Diaries</a><span>Real hack stories that show how attacks actually happen.</span></li>
-            </ul>
-          </section>
-
-          <div class="links-row">
-            <a class="tlink" href="#pitches">Read the pitches</a>
-            <a class="tlink" href="https://www.linkedin.com/in/aatreyo-bhattacharyya" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- ================= PITCHES ================= -->
-    <div class="page" id="page-pitches" hidden>
-      <section class="page-head">
-        <h1>Pitches</h1>
-        <p>Some of my finished pitches. Each one includes the thesis, valuation, some risks, and a full deck and model. Please reach out as I would love to hear your thoughts!</p>
-      </section>
-
-      <section class="list">
-        <div class="list-head"><h2>Current ideas</h2><p>Returns count in the direction of the trade.</p></div>
-        <div id="all-table"></div>
-        <p class="asof" id="asof-all"></p>
-      </section>
-
-      <section class="list">
-        <div class="list-head"><h2>Past ideas</h2><p>Why I sold is on each pitch page.</p></div>
-        <div id="all-closed"></div>
-      </section>
-    </div>
-
-    <!-- ================= PITCH DETAIL ================= -->
-    <div class="page" id="page-detail" hidden>
-      <a class="crumb" href="#pitches">Pitches / <span id="crumb-t"></span></a>
-      <div class="grid d-wrap">
-        <aside class="d-side" id="d-side" aria-label="Key figures"></aside>
-        <div class="d-main">
-          <header class="d-head" id="d-head"></header>
-          <div class="tabs" role="tablist">
+  <!-- One pitch -->
+  <div class="page" id="page-detail" hidden>
+    <div id="d-head"></div>
+    <dl class="facts-list" id="d-side"></dl>
+    <div class="tabs" role="tablist">
             <button role="tab" data-tab="summary" aria-selected="true">Summary</button>
             <button role="tab" data-tab="valuation" aria-selected="false">Valuation</button>
             <button role="tab" data-tab="risks" aria-selected="false">Risks<span class="wide-only"> &amp; Catalysts</span></button>
             <button role="tab" data-tab="deck" aria-selected="false">Deck</button>
             <button role="tab" data-tab="model" aria-selected="false">Model</button>
           </div>
-          <div class="detail" id="d-body"></div>
-        </div>
-      </div>
-    </div>
-  </main>
+    <div class="detail" id="d-body"></div>
+  </div>
+</main>
 
-  <footer class="end">
-    <div class="links">
-      <span>aatreyo@berkeley.edu</span>
-      <button type="button" class="linkbtn" id="copy-email">Copy email</button>
-      <a href="https://www.linkedin.com/in/aatreyo-bhattacharyya" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <span>Student research. Not investment advice.</span>
-  </footer>
-</div>
+<footer>
+  <span>aatreyo@berkeley.edu</span>
+  <button type="button" class="linkbtn" id="copy-email">Copy email</button>
+  <a class="tlink" href="https://www.linkedin.com/in/aatreyo-bhattacharyya" target="_blank" rel="noopener">LinkedIn</a>
+  <span>Student research. Not investment advice.</span>
+</footer>
 
 <script>
 /* =====================================================================
@@ -353,9 +226,9 @@ footer.end a:hover, .linkbtn:hover { color: var(--accent); }
    risk-free rate, over annualized volatility. Shown after 30 trading days.
    ===================================================================== */
 const HISTORY = {
-  HOOD: [["2026-04-28",82.07],["2026-04-29",71.2],["2026-04-30",72.89],["2026-05-01",73.66],["2026-05-04",76.55],["2026-05-05",77.03],["2026-05-06",79.05],["2026-05-07",76.28],["2026-05-08",77.03],["2026-05-11",80.78],["2026-05-12",78.27],["2026-05-13",76.75],["2026-05-14",80.7],["2026-05-15",77.14],["2026-05-18",77.15],["2026-05-19",74.16],["2026-05-20",75.76],["2026-05-21",75.92],["2026-05-22",73.64],["2026-05-26",74.09],["2026-05-27",76.23],["2026-05-28",84.84],["2026-05-29",94.3],["2026-06-01",90.73],["2026-06-02",88.16],["2026-06-03",82.85],["2026-06-04",88.33],["2026-06-05",82.47],["2026-06-08",85.04],["2026-06-09",83.77],["2026-06-10",86.36],["2026-06-11",92.23],["2026-06-12",93.19],["2026-06-15",98.12],["2026-06-16",96.71],["2026-06-17",105.2],["2026-06-18",108.15],["2026-06-22",105.71],["2026-06-23",103.25],["2026-06-24",97.19],["2026-06-25",93.47],["2026-06-26",98.69],["2026-06-29",101.83],["2026-06-30",100.28],["2026-07-01",108.65],["2026-07-02",112.73],["2026-07-06",117.55],["2026-07-07",112.9],["2026-07-08",113.53],["2026-07-09",115.11],["2026-07-10",111.97],["2026-07-13",109.86],["2026-07-14",113.45],["2026-07-15",115.54],["2026-07-16",106.02],["2026-07-17",99.96],["2026-07-20",99.28],["2026-07-21",106.36],["2026-07-22",104.48],["2026-07-23",101.58],["2026-07-24",94.91],["2026-07-27",95.65],["2026-07-28",92.76],["2026-07-29",89.84],["2026-07-30",86.6],["2026-07-31",86.56],["2026-08-03",90.34],["2026-08-04",93.51],["2026-08-05",92.8],["2026-08-06",90.71],["2026-08-07",93.29],["2026-08-10",94.52],["2026-08-11",94.38],["2026-08-12",94.91],["2026-08-13",99.37],["2026-08-14",95.56],["2026-08-17",96.25],["2026-08-18",91.53],["2026-08-19",95.77],["2026-08-20",95.1],["2026-08-21",108.13],["2026-08-24",103.62],["2026-08-25",112.09],["2026-08-26",108.54],["2026-08-27",109.76],["2026-08-28",104.26],["2026-08-31",104.81],["2026-09-01",103.51],["2026-09-02",106.99],["2026-09-03",124.72],["2026-09-04",122.11],["2026-09-08",117.34],["2026-09-09",115.28],["2026-09-10",113.33],["2026-09-11",112.57],["2026-09-14",114.33],["2026-09-15",110.45],["2026-09-16",104.42],["2026-09-17",109.81],["2026-09-18",119.82],["2026-09-21",123.3],["2026-09-22",124.25],["2026-09-23",122.7],["2026-09-24",120.82],["2026-09-25",119.4],["2026-09-28",116.46],["2026-09-29",116.22],["2026-09-30",112.5],["2026-10-01",111.15],["2026-10-02",112.74],["2026-10-05",114.11],["2026-10-06",112.0],["2026-10-07",109.51],["2026-10-08",107.01],["2026-10-09",109.02],["2026-10-12",109.22],["2026-10-13",110.52],["2026-10-14",101.08],["2026-10-15",103.99],["2026-10-16",98.87],["2026-10-19",96.52],["2026-10-20",98.21],["2026-10-21",99.87],["2026-10-22",96.58],["2026-10-23",95.07],["2026-10-26",92.16],["2026-10-27",94.56],["2026-10-28",91.43],["2026-10-29",91.59],["2026-10-30",84.99],["2026-11-02",83.84],["2026-11-03",85.68],["2026-11-04",87.41],["2026-11-05",78.39],["2026-11-06",80.91]],
-  NCLH: [["2026-10-07",15.05],["2026-10-08",15.49],["2026-10-09",15.57],["2026-10-12",15.35],["2026-10-13",15.32],["2026-10-14",14.87],["2026-10-15",15.39],["2026-10-16",15.05],["2026-10-19",15.24],["2026-10-20",15.65],["2026-10-21",15.59],["2026-10-22",15.54],["2026-10-23",15.10],["2026-10-26",15.25],["2026-10-27",15.75],["2026-10-28",16.06],["2026-10-29",18.22],["2026-10-30",17.57],["2026-11-02",17.94],["2026-11-03",17.42],["2026-11-04",18.60],["2026-11-05",17.76],["2026-11-06",17.92]],
-  NBIS: [["2026-10-12",210.06],["2026-10-13",206.86],["2026-10-14",186.01],["2026-10-15",188.41],["2026-10-16",165.47],["2026-10-19",170.24],["2026-10-20",171.45],["2026-10-21",171.57],["2026-10-22",159.17],["2026-10-23",158.74],["2026-10-26",153.27],["2026-10-27",170.47],["2026-10-28",182.34],["2026-10-29",171.99],["2026-10-30",154.14],["2026-11-02",141.39],["2026-11-03",151.64],["2026-11-04",141.52],["2026-11-05",120.37],["2026-11-06",129.49],["2026-11-09",141.45]]
+  HOOD: [["2026-04-28",82.07],["2026-04-29",71.2],["2026-04-30",72.89],["2026-05-01",73.66],["2026-05-04",76.55],["2026-05-05",77.03],["2026-05-06",79.05],["2026-05-07",76.28],["2026-05-08",77.03],["2026-05-11",80.78],["2026-05-12",78.27],["2026-05-13",76.75],["2026-05-14",80.7],["2026-05-15",77.14],["2026-05-18",77.15],["2026-05-19",74.16],["2026-05-20",75.76],["2026-05-21",75.92],["2026-05-22",73.64],["2026-05-26",74.09],["2026-05-27",76.23],["2026-05-28",84.84],["2026-05-29",94.3],["2026-06-01",90.73],["2026-06-02",88.16],["2026-06-03",82.85],["2026-06-04",88.33],["2026-06-05",82.47],["2026-06-08",85.04],["2026-06-09",83.77],["2026-06-10",86.36],["2026-06-11",92.23],["2026-06-12",93.19],["2026-06-15",98.12],["2026-06-16",96.71],["2026-06-17",105.2],["2026-06-18",108.15],["2026-06-22",105.71],["2026-06-23",103.25],["2026-06-24",97.19],["2026-06-25",93.47],["2026-06-26",98.69],["2026-06-29",101.83],["2026-06-30",100.28],["2026-07-01",108.65],["2026-07-02",112.73],["2026-07-06",117.55],["2026-07-07",112.9],["2026-07-08",113.53],["2026-07-09",115.11],["2026-07-10",111.97],["2026-07-13",109.86],["2026-07-14",113.45],["2026-07-15",115.54],["2026-07-16",106.02],["2026-07-17",99.96],["2026-07-20",99.28],["2026-07-21",106.36],["2026-07-22",104.48],["2026-07-23",101.58],["2026-07-24",94.91],["2026-07-27",95.65],["2026-07-28",92.76],["2026-07-29",89.84],["2026-07-30",86.6],["2026-07-31",86.56],["2026-08-03",90.34],["2026-08-04",93.51],["2026-08-05",92.8],["2026-08-06",90.71],["2026-08-07",93.29],["2026-08-10",94.52],["2026-08-11",94.38],["2026-08-12",94.91],["2026-08-13",99.37],["2026-08-14",95.56],["2026-08-17",96.25],["2026-08-18",91.53],["2026-08-19",95.77],["2026-08-20",95.1],["2026-08-21",108.13],["2026-08-24",103.62],["2026-08-25",112.09],["2026-08-26",108.54],["2026-08-27",109.76],["2026-08-28",104.26],["2026-08-31",104.81],["2026-09-01",103.51],["2026-09-02",106.99],["2026-09-03",124.72],["2026-09-04",122.11],["2026-09-08",117.34],["2026-09-09",115.28],["2026-09-10",113.33],["2026-09-11",112.57],["2026-09-14",114.33],["2026-09-15",110.45],["2026-09-16",104.42],["2026-09-17",109.81],["2026-09-18",119.82],["2026-09-21",123.3],["2026-09-22",124.25],["2026-09-23",122.7],["2026-09-24",120.82],["2026-09-25",119.4],["2026-09-28",116.46],["2026-09-29",116.22],["2026-09-30",112.5],["2026-10-01",111.15],["2026-10-02",112.74],["2026-10-05",114.11],["2026-10-06",112.0],["2026-10-07",109.51],["2026-10-08",107.01],["2026-10-09",109.02],["2026-10-12",109.22],["2026-10-13",110.52],["2026-10-14",101.08],["2026-10-15",103.99],["2026-10-16",98.87],["2026-10-19",96.52],["2026-10-20",98.21],["2026-10-21",99.87],["2026-10-22",96.58],["2026-10-23",95.07],["2026-10-26",92.16],["2026-10-27",94.56],["2026-10-28",91.43],["2026-10-29",91.59],["2026-10-30",84.99],["2026-11-02",83.84],["2026-11-03",85.68],["2026-11-04",87.41],["2026-11-05",78.39],["2026-11-06",80.91],["2026-11-09",83.32],["2026-11-10",81.33],["2026-11-11",84.58],["2026-11-12",81.35],["2026-11-13",77.86],["2026-11-16",72.06],["2026-11-17",69.19],["2026-11-18",69.17],["2026-11-19",68.65],["2026-11-20",62.17],["2026-11-23",67.37],["2026-11-24",65.65],["2026-11-25",65.78],["2026-11-27",67.92],["2026-11-30",69.31],["2026-12-01",73.83],["2026-12-02",75.42],["2026-12-03",73.20],["2026-12-04",69.06],["2026-12-07",69.09],["2026-12-08",69.38],["2026-12-09",74.35],["2026-12-10",69.20],["2026-12-11",67.13],["2026-12-14",66.95],["2026-12-15",63.93]],
+  NCLH: [["2026-10-07",15.05],["2026-10-08",15.49],["2026-10-09",15.57],["2026-10-12",15.35],["2026-10-13",15.32],["2026-10-14",14.87],["2026-10-15",15.39],["2026-10-16",15.05],["2026-10-19",15.24],["2026-10-20",15.65],["2026-10-21",15.59],["2026-10-22",15.54],["2026-10-23",15.10],["2026-10-26",15.25],["2026-10-27",15.75],["2026-10-28",16.06],["2026-10-29",18.22],["2026-10-30",17.57],["2026-11-02",17.94],["2026-11-03",17.42],["2026-11-04",18.60],["2026-11-05",17.76],["2026-11-06",17.92],["2026-11-09",18.43],["2026-11-10",18.51],["2026-11-11",18.82],["2026-11-12",18.06],["2026-11-13",17.96],["2026-11-16",17.90],["2026-11-17",17.61],["2026-11-18",17.99],["2026-11-19",17.07],["2026-11-20",15.99],["2026-11-23",16.99],["2026-11-24",17.10],["2026-11-25",17.00],["2026-11-27",16.97],["2026-11-30",17.52],["2026-12-01",19.05],["2026-12-02",19.15],["2026-12-03",19.14],["2026-12-04",18.64],["2026-12-07",18.25],["2026-12-08",18.15],["2026-12-09",19.07],["2026-12-10",18.74],["2026-12-11",19.09],["2026-12-14",18.19],["2026-12-15",17.75]],
+  NBIS: [["2026-10-12",210.06],["2026-10-13",206.86],["2026-10-14",186.01],["2026-10-15",188.41],["2026-10-16",165.47],["2026-10-19",170.24],["2026-10-20",171.45],["2026-10-21",171.57],["2026-10-22",159.17],["2026-10-23",158.74],["2026-10-26",153.27],["2026-10-27",170.47],["2026-10-28",182.34],["2026-10-29",171.99],["2026-10-30",154.14],["2026-11-02",141.39],["2026-11-03",151.64],["2026-11-04",141.52],["2026-11-05",120.37],["2026-11-06",129.49],["2026-11-09",141.45],["2026-11-10",134.00],["2026-11-11",154.69],["2026-11-12",128.64],["2026-11-13",115.88],["2026-11-16",107.13],["2026-11-17",106.04],["2026-11-18",106.96],["2026-11-19",96.92],["2026-11-20",81.31],["2026-11-23",97.80],["2026-11-24",87.31],["2026-11-25",84.99],["2026-11-27",89.46],["2026-11-30",95.33],["2026-12-01",103.64],["2026-12-02",102.32],["2026-12-03",114.85],["2026-12-04",101.65],["2026-12-07",93.71],["2026-12-08",92.54],["2026-12-09",100.11],["2026-12-10",90.23],["2026-12-11",84.29],["2026-12-14",84.40],["2026-12-15",85.57]]
 };
 const RF = 0.043, MIN_DAYS = 30;
 
@@ -490,45 +363,30 @@ const closedList = [...PITCHES].filter((p) => p.closed).sort((a, b) => b.closed.
 const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
 
 /* ---------- Pitch lists ----------
-   Each pitch is a short written entry: ticker and logo, name and direction, the first line of
-   the thesis, the prices in a sentence, and the return on the right. */
+   One row per pitch: the company, the trade in a short line, and the return on the right. */
 function entryHTML(p) {
-  const m = MARKET[p.ticker], r = sincePitch(p);
-  const sharpe = m.sharpe == null ? "Sharpe shows after 30 trading days." : `Sharpe <b>${sharpeStr(p)}</b>.`;
-  const facts = p.closed
-    ? `Entered ${nice(p.date)} at <b>${usd(p.ref)}</b> and exited ${nice(p.closed.date)} at <b>${usd(p.closed.price)}</b>, short of the ${usd(p.pt)} target. ${sharpe}`
-    : `Pitched ${nice(p.date)} at <b>${usd(p.ref)}</b>, now <b>${usd(m.last)}</b>. Target <b>${usd(p.pt)}</b>, ${pct(toTarget(p))} from here. ${sharpe}`;
-  return `
-    <a class="entry" href="#${slug(p)}">
-      <div class="e-mark"><span class="logo"><img src="logos/${p.ticker}.webp" alt="" width="160" height="160"></span><span class="tick">${p.ticker}</span></div>
-      <div class="e-main">
-        <h3>${p.name}<span class="dir dir-${p.side}">${p.side === "long" ? "Long" : "Short"}</span></h3>
-        <p class="thesis">${p.thesis[0]}</p>
-        <p class="facts">${facts}</p>
-      </div>
-      <div class="e-ret ${sign(r)}">${pct(r)}<small>${p.closed ? "realized" : "since pitch"}</small></div>
-    </a>`;
+  const r = sincePitch(p);
+  const trade = p.closed
+    ? `${p.ticker}, long from ${usd(p.ref)}, sold at ${usd(p.closed.price)}`.replace("long", p.side)
+    : `${p.ticker}, ${p.side} from ${usd(p.ref)}, target ${usd(p.pt)}`;
+  return `<li><a href="#${slug(p)}"><span><b>${p.name}</b><small>${trade}</small></span><span class="ret ${sign(r)}">${pct(r)}</span></a></li>`;
 }
-const tableHTML = (list) => list.map(entryHTML).join("");
-const closedTableHTML = (list) => list.map(entryHTML).join("");
-
 function renderTables() {
-  $("#all-table").innerHTML = tableHTML(openList);
-  $("#all-closed").innerHTML = closedTableHTML(closedList);
-  const note = `Prices as of ${AS_OF}. A short gains when the price falls. Sharpe is annualized from daily returns since the pitch, less a 4.3% risk-free rate.`;
-  $("#asof-all").textContent = note;
+  $("#all-table").innerHTML = openList.map(entryHTML).join("");
+  $("#all-closed").innerHTML = closedList.map(entryHTML).join("");
+  $("#asof-all").textContent = `Prices as of ${AS_OF}. Returns count in the direction of the trade, so a short gains when the price falls.`;
 }
 
 /* ---------- Football field (SVG) with pitch, current and target markers ---------- */
 function football(p) {
   const rows = p.football, cur = MARKET[p.ticker].last;
-  const W = 660, rowH = 32, padL = 140, padR = 84, padT = 40, padB = 8;
+  const W = 660, rowH = 32, padL = 140, padR = 84, padT = 46, padB = 8;
   const H = padT + rows.length * rowH + padB;
   const vals = rows.flatMap((r) => [r[1], r[2]]).concat([p.ref, p.pt, cur]);
   const lo = Math.min(...vals) * 0.85, hi = Math.max(...vals) * 1.05;
   const x = (v) => padL + (v - lo) / (hi - lo) * (W - padL - padR);
   // Marker labels sit on two lines so they never collide
-  const marks = [[p.ref, "ff-ref", (p.closed ? "Entry " : "Pitch ") + usd(p.ref), 12], [cur, "ff-cur", (p.closed ? "Exit " : "Now ") + usd(cur), 26], [p.pt, "ff-pt", "Target " + usd(p.pt), 12]];
+  const marks = [[p.ref, "ff-ref", (p.closed ? "Entry " : "Pitch ") + usd(p.ref), 12], [cur, "ff-cur", (p.closed ? "Exit " : "Now ") + usd(cur), 30], [p.pt, "ff-pt", "Target " + usd(p.pt), 12]];
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${p.ticker} valuation range by method">`;
   // When the pitch and target labels share a line and sit close together, push them apart
   const tight = Math.abs(x(p.ref) - x(p.pt)) < 150;
@@ -575,7 +433,7 @@ const driveLink = (url, label) => url ? `<a class="tlink" href="${url}" target="
 /* ---------- Detail tabs ---------- */
 let current = null, slide = 1;
 // Each block is a heading followed by its content
-const row = (label, body, cls = "", wide = false) => `<section class="row ${cls}"><h3>${label}</h3><div class="body${wide ? " wide" : ""}">${body}</div></section>`;
+const row = (label, body, cls = "", wide = false) => `<section class="row ${cls}${label === "Model" ? " breakout" : ""}"><h3>${label}</h3><div class="body${wide ? " wide" : ""}">${body}</div></section>`;
 const pairs = (list) => `<dl class="pairs">${list.map(([t, b]) => `<div><dt>${t}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
 
 const TABS = {
@@ -598,7 +456,7 @@ const TABS = {
     row("What would make me wrong", pairs(p.risks)) +
     row("Catalysts", `<table class="t events"><tbody>${p.catalysts.map(([w, e]) => `<tr><td style="white-space:nowrap">${w}</td><td>${e}</td></tr>`).join("")}</tbody></table>`),
   deck: (p) => `
-    <div style="padding-top:26px">
+    <div class="breakout">
       <div class="deck-stage" id="deck-stage"><img id="slide-img" src="" alt="" decoding="async"></div>
       <div class="deck-bar">
         <div class="ctl"><button type="button" class="textbtn" id="prev">Previous</button><button type="button" class="textbtn" id="next">Next</button><span class="num muted" id="slide-n" style="font-size:13px"></span></div>
@@ -673,8 +531,7 @@ const dek = (p) => {
 function renderDetail(p) {
   current = p;
   const m = MARKET[p.ticker], s = sincePitch(p);
-  $("#crumb-t").textContent = p.ticker;
-  // Sidebar rows: label, value, optional footnote
+  // Key figures: label, value, optional footnote
   const fact = (k, v, note = "", cls = "") => `<div><dt>${k}</dt><dd class="${cls}">${v}${note ? `<small>${note}</small>` : ""}</dd></div>`;
   const rows = p.closed ? [
     fact("Entry", usd(p.ref), p.refNote || nice(p.date)),
@@ -691,22 +548,18 @@ function renderDetail(p) {
     fact("To target", pct(toTarget(p)), "from current"),
     fact("Sharpe", sharpeStr(p), m.sharpe == null ? "after 30 days" : m.vol + "% ann. vol")
   ];
-  $("#d-head").innerHTML = `<h1>${p.name}</h1><p class="dek">${dek(p)}</p>`;
-  const side = `
-    <div class="side-id"><span class="logo"><img src="logos/${p.ticker}.webp" alt="" width="160" height="160"></span>
-      <div><span class="tick">${p.ticker}</span><small>${p.exchange} &middot; <span class="dir-${p.side}">${p.closed ? "Closed " + p.side : p.side === "long" ? "Long" : "Short"}</span></small></div></div>
-    <dl class="facts-list">${rows.join("")}</dl>
-    <div class="side-links">${driveLink(DRIVE[p.ticker].model, "Full model (Google Drive)")}${driveLink(DRIVE[p.ticker].deck, "Deck (Google Drive)")}</div>`;
-  $("#d-side").innerHTML = side;
+  $("#d-head").innerHTML = `<h1>${p.name}</h1><p>${p.exchange}: ${p.ticker}. ${dek(p)}</p>`;
+  $("#d-side").innerHTML = rows.join("");
   setTab("summary");
 }
 
-/* ---------- Hash router: #home, #pitches, #hood, #nclh, #nbis ---------- */
+/* ---------- Hash router: #home, #pitches, #about, #hood, #nclh, #nbis ---------- */
 function route() {
   const key = (location.hash.replace("#", "") || "home").toLowerCase();
   const pitch = PITCHES.find((p) => slug(p) === key);
-  const page = pitch ? "detail" : (key === "pitches" ? "pitches" : "home");
+  const page = pitch ? "detail" : (key === "pitches" || key === "about" ? key : "home");
   document.querySelectorAll(".page").forEach((el) => { el.hidden = el.id !== "page-" + page; });
+  document.body.classList.toggle("front", page === "home");
   if (pitch) renderDetail(pitch);
   const navKey = page === "detail" ? "pitches" : page;
   document.querySelectorAll("[data-nav]").forEach((a) => {
@@ -736,5 +589,4 @@ $("#copy-email").addEventListener("click", async (e) => {
   setTimeout(() => { btn.textContent = "Copy email"; }, 1800);
 });
 </script>
-
 </body></html>
