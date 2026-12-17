@@ -236,7 +236,7 @@ const RF = 0.043, MIN_DAYS = 30;
 function marketFor(p) {
   const rows = HISTORY[p.ticker];
   const px = p.closed
-    ? [p.ref, ...rows.filter((r) => r[0] >= p.date && r[0] < p.closed.date).map((r) => r[1]), p.closed.price]
+    ? [p.ref, ...rows.filter((r) => r[0] >= p.date && r[0] < p.closed.date && !(r[0] === p.date && r[1] === p.ref)).map((r) => r[1]), p.closed.price]
     : rows.map((r) => r[1]);
   const rets = px.slice(1).map((v, i) => (v / px[i] - 1) * (p.side === "short" ? -1 : 1));
   const n = rets.length, out = { last: px[px.length - 1], days: n, sharpe: null, vol: null };
@@ -315,6 +315,7 @@ const PITCHES = [
     // Short: returns count when the price falls. Pitched Oct 12, 2026; ref is that day's close.
     ticker: "NBIS", name: "Nebius Group", exchange: "NASDAQ", side: "short", date: "2026-10-12",
     ref: 210.06, refNote: "Oct 12 close", pt: 97.58, ptLabel: "FY '27", slides: 20,
+    closed: { date: "2026-12-11", price: 87.00, approx: true },
     deck: "files/NBIS_Short_Deck.pdf", model: "files/NBIS_Model.xlsx", modelName: "NBIS_Model.xlsx",
     thesis: [
       "The Street pays a CoreWeave premium for owned halls and net cash. The halls are late and the cash is gone by FY27.",
@@ -347,6 +348,10 @@ const MARKET = Object.fromEntries(PITCHES.map((p) => [p.ticker, marketFor(p)]));
 /* ---------- Helpers ---------- */
 const $ = (s) => document.querySelector(s);
 const usd = (n) => "$" + n.toFixed(2);
+// Exit price as text, marked "about" when the exact fill is not recorded
+const exitStr = (p) => (p.closed.approx ? "about " : "") + usd(p.closed.price);
+// Whether a closed position got to its price target
+const hitTarget = (p) => p.side === "long" ? p.closed.price >= p.pt : p.closed.price <= p.pt;
 const pct = (n) => (n >= 0 ? "+" : "") + n.toFixed(1) + "%";
 const sign = (n) => (n >= 0 ? "up" : "dn");
 // Directional return between two prices: a short gains when the price falls
@@ -367,7 +372,7 @@ const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a
 function entryHTML(p) {
   const r = sincePitch(p);
   const trade = p.closed
-    ? `${p.ticker}, long from ${usd(p.ref)}, sold at ${usd(p.closed.price)}`.replace("long", p.side)
+    ? `${p.ticker}, ${p.side} from ${usd(p.ref)}, ${p.side === "long" ? "sold" : "closed"} at ${exitStr(p)}`
     : `${p.ticker}, ${p.side} from ${usd(p.ref)}, target ${usd(p.pt)}`;
   return `<li><a href="#${slug(p)}"><span><b>${p.name}</b><small>${trade}</small></span><span class="ret ${sign(r)}">${pct(r)}</span></a></li>`;
 }
@@ -438,7 +443,7 @@ const pairs = (list) => `<dl class="pairs">${list.map(([t, b]) => `<div><dt>${t}
 
 const TABS = {
   summary: (p) =>
-    (p.closed ? row("Why I closed", `<p>${p.closed.note}</p>`, "closed-note") : "") +
+    (p.closed && p.closed.note ? row("Why I closed", `<p>${p.closed.note}</p>`, "closed-note") : "") +
     row("Thesis", `<ol>${p.thesis.map((t) => `<li>${t}</li>`).join("")}</ol>`) +
     row("Supporting evidence", pairs(p.pillars)),
   valuation: (p) =>
@@ -525,7 +530,7 @@ function setTab(name) {
 // One-sentence statement of the trade: direction, entry, target, and the exit if closed
 const dek = (p) => {
   const open = `${p.side === "long" ? "Long" : "Short"} from ${usd(p.ref)} on ${nice(p.date)}, with a ${p.ptLabel} price target of ${usd(p.pt)}.`;
-  return p.closed ? open + ` Closed at ${usd(p.closed.price)} on ${nice(p.closed.date)} for a ${pct(sincePitch(p)).replace("+", "")} return.` : open;
+  return p.closed ? open + ` Closed at ${exitStr(p)} on ${nice(p.closed.date)} for a ${pct(sincePitch(p)).replace("+", "")} return.` : open;
 };
 
 function renderDetail(p) {
@@ -535,10 +540,10 @@ function renderDetail(p) {
   const fact = (k, v, note = "", cls = "") => `<div><dt>${k}</dt><dd class="${cls}">${v}${note ? `<small>${note}</small>` : ""}</dd></div>`;
   const rows = p.closed ? [
     fact("Entry", usd(p.ref), p.refNote || nice(p.date)),
-    fact("Exit", usd(p.closed.price), nice(p.closed.date)),
+    fact("Exit", usd(p.closed.price), nice(p.closed.date) + (p.closed.approx ? ", approximate" : "")),
     fact("Realized", pct(s), m.days + " trading days", sign(s)),
     fact("Held", daysBetween(p.date, p.closed.date) + " days"),
-    fact("Target", `<span style="color:var(--target)">${usd(p.pt)}</span>`, p.ptLabel + ", not reached"),
+    fact("Target", `<span style="color:var(--target)">${usd(p.pt)}</span>`, p.ptLabel + (hitTarget(p) ? ", reached" : ", not reached")),
     fact("Sharpe", sharpeStr(p), m.sharpe == null ? "after 30 days" : m.vol + "% ann. vol")
   ] : [
     fact("Pitch price", usd(p.ref), nice(p.date)),
